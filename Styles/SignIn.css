@@ -275,7 +275,16 @@ button:focus-visible,
 
 /* Success Message */
 
-.msg {
+.msg-error {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e9645b;
+  color: white;
+  font-weight: 600;
+}
+
+.msg{
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: 10px;
