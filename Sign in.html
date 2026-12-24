@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sign in | Examination System</title>
+    <link rel="stylesheet" href="./Styles/SignIn.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" />
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Sidebar -->
+      <aside class="side">
+        <div class="logo">
+          <i>✓</i>
+          Examination System
+        </div>
+        <div>
+          <h1>Exams, all in<br />one place</h1>
+          <p>Students take their exams. Instructors create exams and track results.</p>
+        </div>
+        <ul class="sheet">
+          <li>Student: take your exam and see your result</li>
+          <li>Instructor: create exams</li>
+        </ul>
+      </aside>
+
+      <!-- Login Form -->
+      <main>
+        <div class="card">
+          <h2>Sign in</h2>
+          <p class="sub" id="hint">Enter your details to continue.</p>
+          <form id="f" novalidate>
+            <fieldset class="roles">
+              <legend>Sign in as</legend>
+              <label class="role">
+                <input type="radio" name="role" value="student" checked />
+                <span>Student</span>
+              </label>
+              <label class="role">
+                <input type="radio" name="role" value="instructor" />
+                <span>Instructor</span>
+              </label>
+            </fieldset>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required />
+              <p class="err" id="e1" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="pw">Password</label>
+              <div class="box">
+                <input id="pw" type="password" dir="ltr" autocomplete="current-password" required />
+                <button type="button" class="eye" id="eye" aria-label="Show password">Show</button>
+              </div>
+              <p class="err" id="e2" role="alert"></p>
+            </div>
+            <button class="go" id="go" type="submit">Sign in</button>
+
+            <p class="msg" id="ok" hidden role="status"></p>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script src="./Scripts/Sign in.js"></script>
+  </body>
+</html>
