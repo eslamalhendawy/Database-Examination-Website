@@ -12,27 +12,28 @@
         <h2>Academy Portal</h2>
         <nav>
           <a href="#dashboard">Dashboard</a>
-          <a href="#courses">My Courses</a>
-          <a href="#exams">My Exams</a>
+          <a href="#" id="logout">Sign Out</a>
         </nav>
       </aside>
       <main id="dashboard">
         <header>
-          <h1>Welcome back, Rana! 👋</h1>
+          <h1 id="welcomeMessage">Welcome back!</h1>
           <p>Here is your learning dashboard.</p>
         </header>
 
         <!-- Student Information -->
         <section class="profile">
-          <div class="avatar">RA</div>
+          <div class="avatar" id="studentAvatar"></div>
+
           <div>
-            <h2>Rana Ahmed</h2>
-            <p>Student ID: ST-2026-014</p>
+            <h2 id="studentName"></h2>
+            <p>Student ID: <span id="studentId"></span></p>
           </div>
+
           <div class="info">
-            <p>Email: rana@email.com</p>
-            <p>Phone: +20 100 123 4567</p>
-            <p>Department: Computer Science</p>
+            <p>Email: <span id="studentEmail"></span></p>
+            <p>Phone: <span id="studentPhone"></span></p>
+            <p>Department: <span id="studentDepartment"></span></p>
           </div>
         </section>
 
@@ -41,14 +42,6 @@
           <div class="stat-card">
             <h2 id="courseCount">3</h2>
             <p>Enrolled Courses</p>
-          </div>
-          <div class="stat-card">
-            <h2 id="examCount">2</h2>
-            <p>Available Exams</p>
-          </div>
-          <div class="stat-card">
-            <h2 id="completedCount">1</h2>
-            <p>Completed Courses</p>
           </div>
         </section>
 
@@ -67,18 +60,40 @@
     </div>
 
     <!-- Exam Modal -->
-    <div class="modal" id="examModal">
-      <div class="modal-content">
+
+    <!-- Exam Modal -->
+    <!-- Exam Modal -->
+<div class="modal" id="examModal">
+    <div class="modal-content">
         <h2 id="examTitle">Exam</h2>
         <p id="examDetails"></p>
-        <h3>Sample Question</h3>
-        <p>Which of the following is used to store data?</p>
-        <label><input type="radio" name="answer" /> Database</label>
-        <label><input type="radio" name="answer" /> Browser</label>
-        <label><input type="radio" name="answer" /> Keyboard</label>
-        <button id="closeExam">Close</button>
-      </div>
+
+        <div id="questionProgress"></div>
+
+        <form id="examForm">
+            <div id="examQuestions"></div>
+
+            <div class="exam-navigation">
+                <button type="button" id="prevQuestion" disabled>
+                    Previous
+                </button>
+
+                <button type="button" id="nextQuestion">
+                    Next
+                </button>
+
+                <button type="submit" id="submitExam" style="display: none;">
+                    Submit Exam
+                </button>
+            </div>
+        </form>
+
+        <div id="examResult"></div>
+
+        <button type="button" id="closeExam">Close</button>
     </div>
+</div>
+
     <script src="./Scripts/Studentdashboard.js"></script>
   </body>
 </html>
