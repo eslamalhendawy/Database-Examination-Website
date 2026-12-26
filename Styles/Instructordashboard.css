@@ -319,3 +319,70 @@ main {
         flex-wrap: wrap;
     }
 }
+
+
+
+.exam-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(90%, 420px);
+    margin: 0;
+    padding: 25px;
+
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.exam-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.exam-dialog h2 {
+    margin-top: 0;
+}
+
+.exam-dialog p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.exam-dialog label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.exam-dialog input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.exam-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.exam-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#submitExam {
+    background: #2563eb;
+    color: white;
+}
+
+#submitExam:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

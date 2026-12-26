@@ -1,56 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instructor Dashboard</title>
-<link rel="stylesheet" href="./Styles/Instructordashboard.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instructor Dashboard</title>
+    <link rel="stylesheet" href="./Styles/Instructordashboard.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">Academy Portal</div>
+      <nav class="nav">
+        <a href="#" class="active">Dashboard</a>
+      </nav>
+      <a href="sign in.html" class="logout" id="logout">Sign out</a>
+    </aside>
 
-<aside class="sidebar">
-  <div class="brand">Academy Portal</div>
-  <nav class="nav">
-    <a href="#" class="active">Dashboard</a>
-    <a href="#courses-title">My Courses</a>
-    <a href="#">My Exams</a>
-  </nav>
-  <a href="sign in.html" class="logout" id="logout">Sign out</a>
-</aside>
+    <main>
+      <header class="welcome">
+        <h1>Welcome back, <span id="firstName"></span>! 👋</h1>
+        <p>Here is your teaching dashboard.</p>
+      </header>
 
-<main>
-  <header class="welcome">
-    <h1>Welcome back, <span id="firstName"></span>! 👋</h1>
-    <p>Here is your teaching dashboard.</p>
-  </header>
+      <section class="profile">
+        <div class="who">
+          <div class="avatar" id="initials"></div>
+          <div>
+            <h2 id="name"></h2>
+            <p>Instructor ID: <span id="id"></span></p>
+          </div>
+        </div>
 
-  <section class="profile">
-    <div class="who">
-      <div class="avatar" id="initials"></div>
-      <div>
-        <h2 id="name"></h2>
-        <p>Instructor ID: <span id="id"></span></p>
-      </div>
-    </div>
-    <div class="info">
-     <p>Email: <span id="email"></span></p>
-      <p>Phone: <span id="phone"></span></p>
-      <p>Password: <span id="pw"></span> <button type="button" id="pwBtn">Show</button></p>
-    </div>
-  </section>
+        <div class="info">
+          <p>Email: <span id="email"></span></p>
+          <p>Phone: <span id="phone"></span></p>
+          <p>Salary: <span id="salary"></span></p>
+        </div>
+      </section>
 
-  <section class="stats">
-    <div class="stat"><strong id="cCount">0</strong><span>Courses I Teach</span></div>
-    <div class="stat"><strong id="sCount">0</strong><span>Total Students</span></div>
-    <div class="stat"><strong id="eCount">0</strong><span>Exams Generated</span></div>
-  </section>
+      <section class="stats">
+        <div class="stat"><strong id="cCount">0</strong><span>Courses I Teach</span></div>
+        <div class="stat"><strong id="sCount">0</strong><span>Total Students</span></div>
+      </section>
 
-  <h2 class="section-title" id="courses-title">My Courses</h2>
-  <section class="courses" id="courses"></section>
-</main>
+      <h2 class="section-title" id="courses-title">My Courses</h2>
+      <section class="courses" id="courses"></section>
+    </main>
 
-<div class="toast" id="toast" role="status"></div>
+    <div class="toast" id="toast" role="status"></div>
 
-<script src="./Scripts/Instructordashboard.js"></script>
-</body>
+    <dialog id="examDialog" class="exam-dialog">
+      <form id="examForm">
+        <h2>Generate Exam</h2>
+        <p id="examCourseName"></p>
+
+        <label for="examName">Exam Name</label>
+        <input type="text" id="examName" maxlength="100" required placeholder="Enter exam name" />
+
+        <label for="examDate">Exam Date</label>
+        <input type="date" id="examDate" required />
+
+        <div class="exam-actions">
+          <button type="button" id="cancelExam">Cancel</button>
+          <button type="submit" id="submitExam">Generate Exam</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./Scripts/Instructordashboard.js"></script>
+  </body>
 </html>
